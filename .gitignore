@@ -1,0 +1,24 @@
+# Build artifacts
+bin/
+.dub/
+*.o
+*.a
+*.so
+*.dylib
+cargo-backend
+cargo-tests
+
+# Environment & secrets
+.env
+secrets/
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# OS & editors
+.DS_Store
+.idea/
+.vscode/

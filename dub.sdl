@@ -1,0 +1,31 @@
+name "cargo-backend"
+description "Cargo - Server performance and concurrent HTTP load testing backend"
+authors "Cargo Contributors"
+license "MIT"
+
+dependency "vibe-d:http" version="~>0.9.5"
+dependency "vibe-d:tls" version="~>0.9.5"
+subConfiguration "vibe-d:tls" "notls"
+versions "VibeCustomMain"
+
+libs "sqlite3" "curl"
+
+sourcePaths "src"
+importPaths "src"
+
+configuration "application" {
+    targetType "executable"
+    targetPath "bin"
+    targetName "cargo-backend"
+    mainSourceFile "src/main.d"
+}
+
+configuration "unittest" {
+    targetType "executable"
+    targetPath "bin"
+    targetName "cargo-tests"
+    mainSourceFile "tests/test_cargo.d"
+    sourcePaths "src" "tests"
+    importPaths "src" "tests"
+    excludedSourceFiles "src/main.d"
+}
